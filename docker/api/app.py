@@ -6,7 +6,7 @@ producer = Producer({"bootstrap.servers": "kafka:9092"})
 
 @app.post("/events")
 def event():
-    producer.produce("events", request.data)
+    producer.produce("airalo.nx-backend.sim.events", request.data)
     producer.flush()
     return "OK"
 

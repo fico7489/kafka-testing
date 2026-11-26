@@ -15,11 +15,11 @@ curl -X POST http://localhost:8080/events -H 'Content-Type: application/json' -d
 ## Read events
 
 ```bash
-docker compose exec kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server kafka:9092 --topic events --from-beginning
+docker compose exec kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server kafka:9092 --topic airalo.nx-backend.sim.events --from-beginning
 ```
 
 ## Watch events live
 
 ```bash
-docker compose exec kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server kafka:9092 --topic events
+docker compose exec kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server kafka:9092 --topic airalo.nx-backend.sim.events
 ```
