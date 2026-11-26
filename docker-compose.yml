@@ -27,5 +27,24 @@ services:
     depends_on:
       - kafka
 
+  # Relays nx-backend's outbox (nx_kafka_outbox) to this Kafka
+  nx-relay:
+    build:
+      context: ./nx-relay
+    command: php artisan ack:outbox:relay
+    working_dir: /var/www/air-backend
+    volumes:
+      - ../nx-backend:/var/www/air-backend
+    environment:
+      KAFKA_ENABLED: 'true'
+      KAFKA_BOOTSTRAP_SERVERS: 'kafka:9092'
+      KAFKA_METRICS_DRIVER: 'null'
+      KAFKA_TRACING_DRIVER: 'null'
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    restart: unless-stopped
+    depends_on:
+      - kafka
+
 volumes:
   kafka-data:
