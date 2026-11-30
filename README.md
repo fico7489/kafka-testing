@@ -12,6 +12,12 @@ docker compose up -d --build
 curl -X POST http://localhost:8080/events -H 'Content-Type: application/json' -d '{"type":"test","message":"hello kafka"}'
 ```
 
+Events go to `airalo.nx-backend.sim.events` by default. Pass `?topic=` to send to another topic:
+
+```bash
+curl -X POST 'http://localhost:8080/events?topic=airalo.nx-esim-management-platform.distribution.events' -H 'Content-Type: application/json' -d '{"event":"SimDisabledSuccess","iccid":"7100754138"}'
+```
+
 ## Read events
 
 ```bash
